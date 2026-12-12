@@ -1,0 +1,10 @@
+# Manual early-access updates
+
+Update when you want a specific change. Ask the maintainer for the full commit SHA on [Switchboard’s public main branch](https://github.com/EmmetAVS/switchboard/commits/main/) and check its pull request and CI before updating. Early access uses reviewed commits. The dashboard checks GitHub Releases, so some reviewed commits will never appear there.
+
+1. **Identify your installation.** In Cloudflare, open your existing Worker. If it uses Workers Builds, check **Settings → Build** for the connected repository and production branch. That branch may deploy as soon as it changes.
+2. **Review the update in your repository.** Bring the reviewed changes into a separate branch of the repository you already deploy from. Keep your Worker name, hostname, D1 database, bindings and secrets. Keep your existing R2 and email settings if you enabled them. Record the currently deployed Worker version and a recent D1 Time Travel bookmark before applying an update.
+3. **Deploy through your usual path.** For a Git-connected Worker, merge the reviewed branch into its configured production branch after checks pass. If you deploy with Wrangler, use your existing deployment configuration from the reviewed checkout. Keep using the same Worker so sign-in, data and connector URLs stay with the installation.
+4. **Check the result.** Open the same dashboard, sign in, verify existing data, and ask one connected app to read a known thread. The Worker applies any forward migrations as needed. If the update fails, pause further deployments and check whether the previous Worker version can run with the current schema. A Worker rollback preserves D1 and R2 data. Restoring D1 from a bookmark is a separate action that rewinds database changes.
+
+[Workers Builds settings](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/) · [Worker rollback](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/) · [D1 Time Travel](https://developers.cloudflare.com/d1/reference/time-travel/)
